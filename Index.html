@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SecureBank - Bank Security</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6f8}
+nav{background:#0a2342;color:white;padding:15px 30px;display:flex;justify-content:space-between}
+nav a{color:white;margin:0 8px;text-decoration:none;cursor:pointer;font-size:15px}
+.page{display:none;padding:20px 30px}
+.active{display:block}
+.hero{background:#0f3d7a;color:white;padding:50px 30px}
+.btn{background:#ff8c00;color:white;padding:12px 25px;border:none;font-size:17px;border-radius:5px;cursor:pointer}
+.card{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px #ccc;margin:12px 0}
+input{width:92%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:5px}
+.box{background:white;padding:25px;border-radius:10px;max-width:450px;margin:auto;box-shadow:0 2px 15px #ccc}
+table{width:100%;background:white;border-collapse:collapse}
+td,th{padding:12px;border:1px solid #ddd;text-align:left}
+.success{color:green}.danger{color:red}
+</style>
+</head>
+<body>
+
+<nav><b>SecureBank</b><div>
+<a onclick="show('home')">Home</a>
+<a onclick="show('login')">Login</a>
+<a onclick="show('signup')">Signup</a>
+<a onclick="show('dashboard')">Dashboard</a>
+<a onclick="show('transfer')">Transfer</a>
+<a onclick="show('fraud')">Fraud Alert</a>
+<a onclick="show('admin')">Admin</a>
+</div></nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+<div class="hero"><h1>Bank Security</h1>
+<p>Your Money. Your Data. 100% Protected.</p>
+<button class="btn" onclick="show('login')">Get Started</button></div>
+<div class="card"><h3>1. Cyber Security</h3><p>Firewall + Encryption to protect data</p></div>
+<div class="card"><h3>2. Fraud Detection</h3><p>AI Monitoring 24x7</p></div>
+<div class="card"><h3>3. Safe Banking</h3><p>OTP + 2FA Protection</p></div>
+<div class="card"><h3>About Bank Security</h3><p>Bank Security is protecting money, data and trust using software, encryption and fraud detection.</p>
+<p><b>By: Malavatu Chidvilash | 6300079171 | Venkatagiri, Tirupati</b></p></div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="page"><div class="box"><h2>Login</h2>
+<input placeholder="Username">
+<input type="password" placeholder="Password">
+<button class="btn" onclick="otp()">Send OTP</button><p id="otpmsg"></p>
+<input placeholder="Enter OTP - 1234">
+<button class="btn" onclick="show('dashboard')">Login Securely</button>
+</div></div>
+
+<!-- SIGNUP -->
+<div id="signup" class="page"><div class="box"><h2>Create Account</h2>
+<input placeholder="Full Name">
+<input placeholder="Phone Number">
+<input placeholder="Email">
+<input type="password" placeholder="Create Password">
+<button class="btn" onclick="show('dashboard')">Create Account</button>
+</div></div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page">
+<h2>Welcome, Chidvilash</h2>
+<div class="card"><h3>Total Balance: Rs. 85,450</h3>
+<p>Account: 50100 23456 789 | Savings</p>
+<p class="success">2FA ON | OTP Verified</p>
+<p class="danger">1 Fraud Attempt Blocked</p></div>
+<h3>Recent Transactions</h3>
+<table><tr><th>Details</th><th>Amount</th></tr>
+<tr><td>Salary Credit</td><td class="success">+ Rs. 25,000</td></tr>
+<tr><td>UPI - Amazon</td><td class="danger">- Rs. 1,299</td></tr>
+<tr><td>ATM Withdrawal</td><td class="danger">- Rs. 5,000</td></tr></table>
+</div>
+
+<!-- TRANSFER -->
+<div id="transfer" class="page"><div class="box"><h2>Money Transfer</h2>
+<input placeholder="To Account Number">
+<input placeholder="Amount - Rs.">
+<input placeholder="Enter OTP - 1234">
+<button class="btn" onclick="alert('Transfer Successful! OTP Verified')">Transfer Money</button>
+</div></div>
+
+<!-- FRAUD -->
+<div id="fraud" class="page"><div class="card"><h3 class="danger">Fraud Alert</h3>
+<p>Suspicious login from unknown device blocked at 02:15 AM.</p>
+<p>AI System blocked Rs. 50,000 fraud transaction.</p>
+<p class="success">Your account is SAFE.</p></div></div>
+
+<!-- ADMIN -->
+<div id="admin" class="page"><h2>Admin Panel</h2>
+<table><tr><th>User</th><th>Balance</th><th>Status</th></tr>
+<tr><td>Chidvilash</td><td>Rs. 85,450</td><td>Active</td></tr>
+<tr><td>Rahul</td><td>Rs. 45,000</td><td>Active</td></tr>
+<tr><td>Unknown User</td><td>Rs. 0</td><td class="danger">Blocked - Fraud</td></tr></table></div>
+
+<script>
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function otp(){document.getElementById('otpmsg').innerHTML='<b>OTP Sent: 1234 to 6300079171</b>'}
+</script>
+
+</body>
+</html>
